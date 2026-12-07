@@ -1,0 +1,14 @@
+env:
+  APPFLOW_DATABASE_USER: "test"
+  APPFLOW_DATABASE_PASSWORD: "test"
+  APPFLOW_KEK_KEY: "test"
+  APPFLOW_INGRESS_HOSTS: "test"
+additionalManifests:
+  test-configmap: |
+    apiVersion: v1
+    kind: ConfigMap
+    metadata:
+      name: {{ .Release.Name }}-additional-manifest
+      namespace: {{ .Release.Namespace }}
+    data:
+      key: value
